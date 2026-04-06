@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Sidang Skripsi Thayangnaa Athwuu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Quicksand',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6f6,#d6f0ff,#fce1ff);
+height:100vh;
+overflow:hidden;
+color:#444;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+.active{
+display:flex;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.95)}
+to{opacity:1;transform:scale(1)}
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+max-width:600px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:20px;
+background:linear-gradient(45deg,#ff9adf,#9ad7ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+}
+
+input{
+padding:12px;
+border-radius:15px;
+border:1px solid #eee;
+margin:5px;
+width:200px;
+text-align:center;
+}
+
+h1{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.nav{
+position:absolute;
+bottom:20px;
+display:flex;
+gap:10px;
+}
+
+.heart{
+position:absolute;
+color:#ff8fdc;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+.big-heart{
+font-size:80px;
+cursor:pointer;
+transition:.3s;
+}
+
+.big-heart:active{
+transform:scale(1.3);
+}
+
+.certificate{
+background:#fff;
+border:5px double #ffb6f0;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.mute{
+position:fixed;
+top:10px;
+right:10px;
+background:white;
+border-radius:50%;
+padding:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a4a6c8a4.mp3?filename=romantic-piano-110997.mp3">
+</audio>
+
+<div class="mute" onclick="toggleMusic()">🔊</div>
+
+<!-- LOGIN -->
+<div class="page active" id="login">
+<div class="card">
+<h1>Login Dulu Thayangnaa 💖</h1>
+<input id="user" placeholder="Username"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+<button onclick="login()">Masuk</button>
+</div>
+</div>
+
+<!-- OPENING -->
+<div class="page" id="opening">
+<div class="card">
+<h1>Selamat Sidang Skripsi Thayangnaa Athwuu 💖</h1>
+<p>Aku bangga banget sama kamu — dari Greynathan untuk Jesen Aldy Geol.</p>
+<button onclick="next()">Buka Kejutan</button>
+</div>
+</div>
+
+<!-- SLIDE 1 -->
+<div class="page">
+<div class="card">
+<h1>Thayangnaa athwuu…</h1>
+<p>Hari ini kamu sudah melewati salah satu perjuangan besar dalam hidupmu.</p>
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="page">
+<div class="card">
+<h1>Aku tahu...</h1>
+<p>Perjalanan skripsimu tidak mudah… lembur, revisi, capek, dan banyak pikiran.</p>
+</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="page">
+<div class="card">
+<h1>Tapi kamu berhasil</h1>
+<p>Dan aku bangga banget sama kamu.</p>
+</div>
+</div>
+
+<!-- GAME -->
+<div class="page">
+<div class="card">
+<h1>Tangkap Hati 💖</h1>
+<p>Score: <span id="score">0</span></p>
+</div>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="page">
+<div class="certificate">
+<h2>SERTIFIKAT KELULUSAN CINTA</h2>
+<br>
+<p>Diberikan kepada:</p>
+<h1>Moh. Aldy Nurrahman, S.KL.</h1>
+<br>
+<p>Atas keberhasilannya menyelesaikan sidang skripsi</p>
+<p>dengan predikat:</p>
+<h2>💖 Cumlaude di Hatiku 💖</h2>
+<br>
+<p>Dengan bangga diberikan oleh:</p>
+<h3>Greynathan</h3>
+</div>
+</div>
+
+<!-- SURAT -->
+<div class="page">
+<div class="card">
+<h1>Untuk Thayangnaa Athwuu</h1>
+<p>
+Aku bangga banget sama kamu.<br><br>
+
+Bukan cuma karena sidang skripsimu,<br>
+tapi karena kamu sudah berjuang sejauh ini.<br><br>
+
+Kamu selalu terlihat kuat,<br>
+padahal aku tahu kamu juga capek.<br><br>
+
+Terima kasih sudah tidak menyerah.<br><br>
+
+Di mataku,<br>
+kamu selalu jadi orang yang hebat.<br><br>
+
+Dan aku akan selalu ada buat kamu.<br><br>
+
+Selamat sidang skripsi yaa thayangnaa athwuu 🤍<br><br>
+
+— Dari orang yang selalu bangga sama kamu,<br>
+Greynathan
+</p>
+</div>
+</div>
+
+<!-- END -->
+<div class="page">
+<h1>Pencet hati ini ya thayangnaa athwuu 💗</h1>
+<div class="big-heart" onclick="explode()">💖</div>
+</div>
+
+<div class="nav">
+<button onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let index=0;
+
+function show(i){
+pages.forEach(p=>p.classList.remove("active"));
+pages[i].classList.add("active");
+}
+
+function next(){
+if(index<pages.length-1){
+index++;
+show(index);
+}
+}
+
+function prev(){
+if(index>0){
+index--;
+show(index);
+}
+}
+
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u=="JESEN" && p=="ALDYGEOL"){
+index=1;
+show(index);
+}
+}
+
+let score=0;
+
+function spawnHeart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+
+h.onclick=()=>{
+score++;
+document.getElementById("score").innerText=score;
+h.remove();
+
+if(score==20){
+alert("Wihhh hebatt bangettt kamuuu thayangnaa athwuuuu 💖");
+}
+};
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+}
+
+setInterval(spawnHeart,800);
+
+function explode(){
+for(let i=0;i<50;i++){
+let e=document.createElement("div");
+e.className="heart";
+e.innerHTML="💖";
+e.style.left="50%";
+e.style.top="50%";
+document.body.appendChild(e);
+}
+
+setTimeout(()=>{
+alert("Aku bangga banget sama kamu Jesen Aldy Geol. Semoga setelah ini semua hal baik datang ke hidupmu 🤍");
+},500);
+}
+
+function toggleMusic(){
+let m=document.getElementById("music");
+if(m.paused){
+m.play();
+}else{
+m.pause();
+}
+}
+</script>
+
+</body>
+</html>
